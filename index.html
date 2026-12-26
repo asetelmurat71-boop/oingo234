@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТОЙ ОЙЫНЫ: МАҚАЛ-МӘТЕЛ — ТАМАДА ЛУЧШИЙ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;600;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #071936;
+      --bg-light: #0f3266;
+      --gold: #d4af37;
+      --gold-light: #f9e29c;
+      --crimson: #8b1e24;
+      --paper: #fdf6e3;
+      --green: #4caf50;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at center, var(--bg-light) 0%, var(--bg-dark) 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .border-frame {
+      position: fixed;
+      top: 10px; left: 10px; right: 10px; bottom: 10px;
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .led-toast-container {
+      position: fixed;
+      top: 22px;
+      left: 22px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .led-toast {
+      background: linear-gradient(135deg, rgba(16, 42, 82, 0.96), rgba(7, 25, 54, 0.96));
+      border: 2px solid var(--gold);
+      border-left: 6px solid var(--green);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      font-size: 14px;
+      font-weight: 700;
+      animation: slideInToast 0.35s ease, fadeOutToast 0.5s ease 3.5s forwards;
+    }
+    @keyframes slideInToast {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeOutToast {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-20px); }
+    }
+
+    .fullscreen-corner-btn {
+      position: fixed;
+      top: 20px;
+      right: 22px;
+      z-index: 200;
+      background: rgba(16, 42, 82, 0.92);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fullscreen-corner-btn:hover { background: var(--gold); color: #000; }
+
+    header { text-align: center; padding: 22px 20px 6px; position: relative; z-index: 10; }
+    .badge-top {
+      display: inline-block;
+      color: var(--gold-light);
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4.5vw, 48px);
+      background: linear-gradient(180deg, #fff6d1 0%, #d4af37 55%, #997416 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .tamada-banner {
+      display: inline-block;
+      background: linear-gradient(90deg, #997416, #f9e29c, #d4af37, #997416);
+      color: var(--crimson);
+      font-weight: 900;
+      font-size: clamp(13px, 1.8vw, 18px);
+      padding: 5px 28px;
+      border-radius: 50px;
+      letter-spacing: 2px;
+      border: 2px solid #fff6d1;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px 20px 56px; position: relative; z-index: 10; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 12px 0 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 12px 18px;
+    }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      background: linear-gradient(135deg, #d4af37, #b38728);
+      color: #1a1100;
+      border: 1.5px solid var(--gold-light);
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .btn:hover { background: linear-gradient(135deg, #f9e29c, #d4af37); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.1); color: var(--gold-light); border: 1px solid var(--gold); }
+    .btn-danger { background: rgba(139, 30, 36, 0.85); color: #ffd7d7; border: 1px solid #ff6b6b; }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(76, 175, 80, 0.18);
+      border: 1.5px solid #81c784;
+      color: #c8e6c9;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .online-dot { width: 9px; height: 9px; border-radius: 50%; background: #4caf50; }
+
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+    }
+    .timer-display { font-size: 24px; font-weight: 900; color: var(--gold-light); min-width: 72px; text-align: center; }
+    .timer-display.warning { color: #ff5252; }
+    .timer-btn {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .live-strip {
+      background: rgba(5, 16, 36, 0.82);
+      border: 1.5px solid rgba(212, 175, 55, 0.6);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+    .live-strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .live-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .live-card {
+      background: rgba(253, 246, 227, 0.97);
+      color: #1d150c;
+      border-left: 5px solid var(--crimson);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .live-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 800;
+      color: var(--crimson);
+      font-size: 14px;
+    }
+    .live-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: rgba(76, 175, 80, 0.18);
+      color: #1b5e20;
+      border: 1px solid #66bb6a;
+      flex-shrink: 0;
+    }
+    .live-card-text { font-size: 14px; line-height: 1.45; color: #222; word-break: break-word; }
+
+    .host-grid { display: grid; grid-template-columns: 310px 1fr; gap: 26px; align-items: start; }
+    @media (max-width: 900px) { .host-grid { grid-template-columns: 1fr; } }
+
+    .qr-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .qr-card h2 { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 19px; margin-bottom: 8px; }
+    #qrcode { background: #fff; padding: 12px; border-radius: 12px; display: inline-block; margin: 8px auto 12px; }
+    .guest-link-box {
+      font-size: 11px;
+      color: #dbe4f3;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 7px 9px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .guest-counter { font-size: 14px; color: var(--gold-light); font-weight: 600; margin-top: 4px; }
+    .guest-counter span { background: var(--gold); color: #000; padding: 2px 9px; border-radius: 20px; font-weight: 800; margin-left: 4px; }
+    .sync-status { font-size: 11px; margin-top: 10px; color: #a5d6a7; word-break: break-word; }
+
+    .book {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper);
+      border-radius: 10px 14px 14px 10px;
+      border: 8px solid #4a2c11;
+      min-height: 450px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    .book-page { padding: 24px 26px; color: #2b1d0e; }
+    .book-page-title {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      font-size: 19px;
+      color: var(--crimson);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .guest-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .guest-item {
+      font-family: 'Marck Script', cursive;
+      font-size: 22px;
+      color: #1f2b4d;
+      border-bottom: 1px dashed rgba(139, 90, 43, 0.35);
+      padding: 3px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .guest-item-row { display: flex; align-items: center; gap: 10px; }
+    .guest-item-quote {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5a2b17;
+      padding-left: 33px;
+      word-break: break-word;
+    }
+    .guest-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--crimson);
+      background: rgba(212, 175, 55, 0.25);
+      min-width: 26px; height: 26px;
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .empty-book-msg { font-family: 'Marck Script', cursive; font-size: 22px; color: #8c7a6b; text-align: center; margin-top: 60px; }
+    @media (max-width: 700px) { .book { grid-template-columns: 1fr; } }
+
+    .proverbs-card {
+      background: var(--paper);
+      color: #2b1d0e;
+      border: 6px solid var(--gold);
+      border-radius: 16px;
+      padding: 32px 36px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .proverbs-card h2 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      color: var(--crimson);
+      font-size: clamp(22px, 3vw, 30px);
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 10px;
+    }
+    .proverb-list { display: flex; flex-direction: column; gap: 16px; }
+    .proverb-item {
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 600;
+      line-height: 1.5;
+      padding: 11px 16px;
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 4px solid var(--crimson);
+      border-radius: 0 10px 10px 0;
+    }
+    .name-slot {
+      display: inline-block;
+      min-width: 130px;
+      text-align: center;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-bottom: 2px dashed var(--crimson);
+      color: var(--crimson);
+      font-weight: 800;
+    }
+    .name-slot.filled {
+      background: linear-gradient(135deg, var(--crimson), #5e1116);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+    }
+
+    .led-screen-card {
+      background: radial-gradient(circle at top, #173a75 0%, #06132b 100%);
+      border: 4px solid var(--gold);
+      border-radius: 20px;
+      padding: 46px 40px;
+      text-align: center;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .led-label { color: var(--gold-light); font-size: 14px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 24px; }
+    .led-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4.2vw, 52px);
+      line-height: 1.35;
+      color: #fff6d1;
+      max-width: 920px;
+      margin-bottom: 24px;
+      word-break: break-word;
+    }
+    .led-author {
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 800;
+      color: var(--crimson);
+      background: linear-gradient(90deg, #d4af37, #f9e29c, #d4af37);
+      padding: 8px 28px;
+      border-radius: 30px;
+      display: inline-block;
+    }
+    .led-nav { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
+
+    .guest-form-card {
+      max-width: 460px;
+      margin: 24px auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .guest-form-card h2 { font-family: 'Playfair Display', serif; color: var(--gold-light); margin-bottom: 6px; font-size: 24px; }
+    .guest-form-card p { font-size: 13px; color: #dbe4f3; margin-bottom: 18px; }
+    .input-group { text-align: left; margin-bottom: 14px; }
+    .input-group label { display: block; color: var(--gold-light); font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid rgba(212, 175, 55, 0.5);
+      background: rgba(255, 255, 255, 0.96);
+      color: #111;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .input-group textarea { min-height: 95px; resize: vertical; }
+    .error-box {
+      background: rgba(183, 28, 28, 0.35);
+      border: 1.5px solid #ff8a80;
+      color: #ffebee;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .success-box {
+      background: rgba(46, 125, 50, 0.25);
+      border: 2px solid #81c784;
+      color: #e8f5e9;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 15px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="border-frame"></div>
+  <div class="led-toast-container" id="toastContainer"></div>
+  <button class="fullscreen-corner-btn hidden" id="fullscreenBtn" type="button" onclick="toggleFullscreen()">⛶ Толық экран</button>
+
+  <header>
+    <div class="badge-top">ТОЙ ОЙЫНЫ</div>
+    <h1>МАҚАЛ - МӘТЕЛ</h1>
+    <div class="tamada-banner">★ ТАМАДА ЛУЧШИЙ ★</div>
+  </header>
+
+  <main class="container">
+
+    <div id="hostView" class="hidden">
+      <div class="top-bar">
+        <div class="controls">
+          <button class="btn" id="btnShowBook" type="button" onclick="showTab('book')">📖 Кітап және QR</button>
+          <button class="btn btn-secondary" id="btnShowGame" type="button" onclick="showTab('game')">🎯 7 мақал</button>
+          <button class="btn btn-secondary" id="btnShowLed" type="button" onclick="showTab('led')">📺 LED-экран (<span id="proverbCount">0</span>)</button>
+          <button class="btn btn-secondary" type="button" onclick="addDemoGuest()">➕ Тест-қонақ</button>
+          <button class="btn btn-danger" type="button" onclick="clearGuests()">🗑 Тазарту</button>
+          <div class="online-pill">
+            <span class="online-dot"></span> Қосылды: <span id="connectedCount">0 / 200</span>
+          </div>
+        </div>
+
+        <div class="timer-widget">
+          <div class="timer-display" id="timerDisplay">01:00</div>
+          <button class="timer-btn" id="timerStartBtn" type="button" onclick="toggleTimer()">▶ Старт</button>
+          <button class="timer-btn" type="button" onclick="resetTimer(60)">↺</button>
+          <button class="timer-btn" type="button" onclick="resetTimer(30)">30с</button>
+          <button class="timer-btn" type="button" onclick="resetTimer(90)">90с</button>
+        </div>
+      </div>
+
+      <section class="live-strip" aria-label="Тіркелген қонақтар мен мақалдар">
+        <div class="live-strip-header">
+          <span>🟢 Тіркелген қонақтар тізімі және жіберген мақалдары</span>
+          <span id="liveSummary">0 / 200 қонақ • 0 мақал</span>
+        </div>
+        <div class="live-cards" id="liveCards"></div>
+      </section>
+
+      <div id="tabBook" class="host-grid">
+        <div class="qr-card">
+          <h2>Скан жасаңыз!</h2>
+          <p style="font-size: 13px; color: #dbe4f3; margin-bottom: 10px;">
+            QR-кодты сканерлеп, аты-жөніңізді және мақалыңызды жіберіңіз! (Макс. 200 қонақ)
+          </p>
+          <div id="qrcode"></div>
+          <div class="guest-link-box" id="guestLinkBox"></div>
+          <div class="guest-counter">Кітаптағы қонақтар: <span id="guestCount">0 / 200</span></div>
+          <div class="sync-status" id="syncStatus">Қосылу күтілуде...</div>
+        </div>
+
+        <div class="book">
+          <div class="book-page">
+            <div class="book-page-title">Қонақтар кітабы (1-бөлім)</div>
+            <ul id="leftPageList" class="guest-list"></ul>
+            <div id="emptyBookMsg" class="empty-book-msg">Кітап әзірге бос...<br>QR-кодты сканерлеңіз!</div>
+          </div>
+          <div class="book-page">
+            <div class="book-page-title">Қонақтар мен мақалдар (2-бөлім)</div>
+            <ul id="rightPageList" class="guest-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabGame" class="hidden">
+        <div class="proverbs-card">
+          <h2>Кім тапқыр? (Адам аттарын қою ойыны)</h2>
+          <div style="text-align: center; margin-bottom: 20px;">
+            <button class="btn" type="button" onclick="fillProverbs()">🎲 Есімдерді қою</button>
+          </div>
+          <div class="proverb-list" id="proverbList"></div>
+        </div>
+      </div>
+
+      <div id="tabLed" class="hidden">
+        <div class="led-screen-card">
+          <div class="led-label">★ Қонақтардың қызықты мақал-мәтелдері ★</div>
+          <div class="led-quote" id="ledQuoteText">
+            Әзірге ешкім мақал жібермеді.<br>QR-код арқылы өзіңіздің мақалыңызды жазыңыз!
+          </div>
+          <div class="led-author hidden" id="ledAuthorText"></div>
+          <div class="led-nav">
+            <button class="btn btn-secondary" type="button" onclick="prevLedProverb()">◀ Алдыңғы</button>
+            <button class="btn" id="autoPlayBtn" type="button" onclick="toggleAutoPlay()">▶ Автокөрсету</button>
+            <button class="btn btn-secondary" type="button" onclick="nextLedProverb()">Келесі ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="guestView" class="hidden">
+      <div class="guest-form-card">
+        <h2>Қош келдіңіз!</h2>
+        <p id="guestLimitHint">Сіз жүйеге қосылдыңыз. Аты-жөніңізді жазып, мақалыңызды экранға жіберіңіз (200 қонаққа дейін).</p>
+        <form id="guestForm" onsubmit="submitGuest(event)">
+          <div class="input-group">
+            <label for="firstName">Аты (Имя) *</label>
+            <input type="text" id="firstName" placeholder="Мысалы: Арман" required>
+          </div>
+          <div class="input-group">
+            <label for="lastName">Тегі (Фамилия) *</label>
+            <input type="text" id="lastName" placeholder="Мысалы: Серіков" required>
+          </div>
+          <div class="input-group">
+            <label for="guestProverb">Күлкілі / қызықты мақал немесе мәтін *</label>
+            <textarea id="guestProverb" placeholder="Мысалы: Тойға барсаң, тойып бар!" required></textarea>
+          </div>
+          <button type="submit" id="submitBtn" class="btn" style="width: 100%; margin-top: 6px; padding: 13px;">
+            Жіберу
+          </button>
+        </form>
+        <div id="guestError" class="error-box hidden"></div>
+        <div id="guestSuccess" class="success-box hidden">
+          🎉 <strong>Рақмет!</strong><br>
+          Сіздің атыңыз және мақалыңыз экранға жіберілді!
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const MAX_GUESTS = 200;
+    const FIREBASE_DB_URL = '';
+
+    const STORAGE_KEY_GUESTS = 'toi_guests_list_v9';
+    const STORAGE_KEY_CONNECTED = 'toi_connected_list_v9';
+    const CHANNEL_NAME = 'toi_maqal_channel_v9';
+
+    const params = new URLSearchParams(window.location.search);
+    const dbFromQuery = (params.get('db') || '').trim();
+    const rawDbUrl = /^https?:\/\//i.test(dbFromQuery) ? dbFromQuery : FIREBASE_DB_URL.trim();
+    const isFirebaseConfigured = /^https?:\/\//i.test(rawDbUrl);
+    const dbBaseUrl = isFirebaseConfigured ? rawDbUrl.replace(/\/+$/, '') : '';
+
+    const channel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+    const guestSessionId = 'g_' + Math.random().toString(36).slice(2, 10);
+
+    const PROVERBS = [
+      '1. «Атың шықпаса [NAME]»',
+      '2. «Жыламаған балаға [NAME]»',
+      '3. «Жұмақтың кілті [NAME]»',
+      '4. «[NAME] қанша бақсаң да [NAME] ұлыйды»',
+      '5. «[NAME] көзін сүзбесе [NAME] жібін үзбейді»',
+      '6. «[NAME] атпа, [NAME] сатпа»',
+      '7. «[NAME] басынан шіриді»'
+    ];
+
+    const DEMO_SAMPLES = [
+      { firstName: 'Арман', lastName: 'Серіков', proverb: 'Тойға барсаң, телефонды зарядтап бар!' },
+      { firstName: 'Айгүл', lastName: 'Қасымова', proverb: 'Қонақ келсе — ет, Wi-Fi болса — интернет!' },
+      { firstName: 'Ерлан', lastName: 'Нұрғалиев', proverb: 'Тамада жақсы болса, би де тоқтамайды!' }
+    ];
+    let demoCursor = 0;
+
+    let guestsCache = [];
+    let connectedList = [];
+    let lastConnectedCount = null;
+    let lastGuestsCount = null;
+    let currentLedIndex = 0;
+    let autoPlayInterval = null;
+    let timerSeconds = 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function init() {
+      const isGuest = params.get('mode') === 'guest';
+
+      if (isGuest) {
+        document.getElementById('guestView').classList.remove('hidden');
+        document.getElementById('hostView').classList.add('hidden');
+        document.getElementById('fullscreenBtn').classList.add('hidden');
+        notifyGuestConnected();
+        checkGuestLimitForForm();
+      } else {
+        document.getElementById('hostView').classList.remove('hidden');
+        document.getElementById('guestView').classList.add('hidden');
+        document.getElementById('fullscreenBtn').classList.remove('hidden');
+        generateQR();
+        renderProverbs(false);
+        fetchAllData();
+        setInterval(fetchAllData, 1500);
+        window.addEventListener('storage', (e) => {
+          if (e.key === STORAGE_KEY_GUESTS || e.key === STORAGE_KEY_CONNECTED) fetchAllData();
+        });
+        if (channel) channel.onmessage = () => fetchAllData();
+      }
+    }
+
+    function getGuestUrl() {
+      const baseUrl = window.location.href.split('?')[0];
+      return isFirebaseConfigured
+        ? `${baseUrl}?mode=guest&db=${encodeURIComponent(dbBaseUrl)}`
+        : `${baseUrl}?mode=guest`;
+    }
+
+    function generateQR() {
+      const qrContainer = document.getElementById('qrcode');
+      const linkBox = document.getElementById('guestLinkBox');
+      const url = getGuestUrl();
+      if (linkBox) linkBox.textContent = url;
+      qrContainer.innerHTML = '';
+      if (typeof QRCode === 'undefined') {
+        qrContainer.textContent = 'QR жүктелмеді';
+        return;
+      }
+      new QRCode(qrContainer, {
+        text: url,
+        width: 180,
+        height: 180,
+        colorDark: '#071936',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function normalizeList(data) {
+      if (!data) return [];
+      if (Array.isArray(data)) return data.filter(Boolean);
+      if (typeof data === 'object') {
+        return Object.entries(data)
+          .map(([key, value]) => value && typeof value === 'object' ? { _key: key, ...value } : null)
+          .filter(Boolean)
+          .sort((a, b) => (a.time || 0) - (b.time || 0));
+      }
+      return [];
+    }
+
+    function readLocal(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeLocal(key, list) {
+      localStorage.setItem(key, JSON.stringify(list));
+      if (channel) channel.postMessage({ type: 'update', key });
+    }
+
+    function lockGuestForm(msg) {
+      const btn = document.getElementById('submitBtn');
+      const errBox = document.getElementById('guestError');
+      if (btn) btn.disabled = true;
+      if (errBox) {
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    async function checkGuestLimitForForm() {
+      let count = readLocal(STORAGE_KEY_GUESTS).length;
+      if (isFirebaseConfigured) {
+        try {
+          const res = await fetch(`${dbBaseUrl}/guests.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) count = Math.max(count, normalizeList(await res.json()).length);
+        } catch (e) {}
+      }
+      if (count >= MAX_GUESTS) {
+        lockGuestForm(`Қонақтар саны ${MAX_GUESTS}-ге жетті. Тіркелу аяқталды.`);
+      }
+    }
+
+    async function notifyGuestConnected() {
+      const ping = { id: guestSessionId, time: Date.now() };
+      const localConnected = readLocal(STORAGE_KEY_CONNECTED);
+      if (localConnected.length < MAX_GUESTS && !localConnected.some(item => item.id === guestSessionId)) {
+        localConnected.push(ping);
+        writeLocal(STORAGE_KEY_CONNECTED, localConnected);
+      }
+      if (isFirebaseConfigured) {
+        try {
+          await fetch(`${dbBaseUrl}/connected.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(ping)
+          });
+        } catch (e) {}
+      }
+    }
+
+    function showToast(text) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'led-toast';
+      toast.textContent = text;
+      container.appendChild(toast);
+      setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 4200);
+    }
+
+    function mergeUniqueById(a, b) {
+      const map = new Map();
+      [...a, ...b].forEach((item, idx) => {
+        if (!item) return;
+        const key = item.id || `${item.firstName || ''}_${item.lastName || ''}_${item.time || idx}`;
+        map.set(key, item);
+      });
+      return Array.from(map.values()).sort((x, y) => (x.time || 0) - (y.time || 0));
+    }
+
+    async function fetchAllData() {
+      const statusEl = document.getElementById('syncStatus');
+      const localGuests = readLocal(STORAGE_KEY_GUESTS);
+      const localConnected = readLocal(STORAGE_KEY_CONNECTED);
+
+      if (isFirebaseConfigured) {
+        try {
+          const [gRes, cRes] = await Promise.all([
+            fetch(`${dbBaseUrl}/guests.json?t=${Date.now()}`, { cache: 'no-store' }),
+            fetch(`${dbBaseUrl}/connected.json?t=${Date.now()}`, { cache: 'no-store' })
+          ]);
+          if (!gRes.ok || !cRes.ok) throw new Error(`HTTP ${gRes.status}/${cRes.status}`);
+          const remoteGuests = normalizeList(await gRes.json());
+          const remoteConnected = normalizeList(await cRes.json());
+
+          guestsCache = mergeUniqueById(localGuests, remoteGuests).slice(0, MAX_GUESTS);
+          connectedList = mergeUniqueById(localConnected, remoteConnected).slice(0, MAX_GUESTS);
+          if (statusEl) statusEl.textContent = '● Онлайн + локалды канал қосулы';
+        } catch (err) {
+          guestsCache = localGuests.slice(0, MAX_GUESTS);
+          connectedList = localConnected.slice(0, MAX_GUESTS);
+          if (statusEl) statusEl.textContent = `⚠ Firebase қатесі: ${err.message} (тек осы құрылғыдағы дерек көрінеді)`;
+        }
+      } else {
+        guestsCache = localGuests.slice(0, MAX_GUESTS);
+        connectedList = localConnected.slice(0, MAX_GUESTS);
+        if (statusEl) statusEl.textContent = '● Локалды режим (бөлек телефондар үшін Firebase сілтемесін қойыңыз)';
+      }
+
+      if (lastConnectedCount !== null && connectedList.length > lastConnectedCount) {
+        showToast('🟢 Жаңа қонақ QR-код арқылы кірді!');
+      }
+      lastConnectedCount = connectedList.length;
+
+      if (lastGuestsCount !== null && guestsCache.length > lastGuestsCount) {
+        const newest = guestsCache[guestsCache.length - 1];
+        if (newest && newest.firstName) {
+          showToast(`✨ ${newest.firstName} ${newest.lastName || ''}: ${newest.proverb || ''}`);
+        }
+      }
+      lastGuestsCount = guestsCache.length;
+
+      const totalConnected = Math.min(MAX_GUESTS, Math.max(connectedList.length, guestsCache.length));
+      const connEl = document.getElementById('connectedCount');
+      if (connEl) connEl.textContent = `${totalConnected} / ${MAX_GUESTS}`;
+
+      renderLiveStrip(totalConnected);
+      renderGuests();
+      renderLedScreen();
+    }
+
+    async function submitGuest(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('guestError');
+      errBox.classList.add('hidden');
+
+      const localList = readLocal(STORAGE_KEY_GUESTS);
+      if (localList.length >= MAX_GUESTS) {
+        lockGuestForm(`Қонақтар саны ${MAX_GUESTS}-ге жетті. Тіркелу жабық.`);
+        return;
+      }
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const proverb = document.getElementById('guestProverb').value.trim();
+      if (!firstName || !lastName || !proverb) return;
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Жіберілуде...';
+
+      const newGuest = { id: `${guestSessionId}_${Date.now()}`, firstName, lastName, proverb, time: Date.now() };
+      localList.push(newGuest);
+      writeLocal(STORAGE_KEY_GUESTS, localList);
+
+      if (isFirebaseConfigured) {
+        try {
+          const res = await fetch(`${dbBaseUrl}/guests.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newGuest)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          errBox.textContent = `Бұлтқа жіберілмеді (${err.message}). Firebase Rules тексеріңіз.`;
+          errBox.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Жіберу';
+          return;
+        }
+      }
+
+      document.getElementById('guestForm').classList.add('hidden');
+      document.getElementById('guestSuccess').classList.remove('hidden');
+    }
+
+    function addDemoGuest() {
+      const localList = readLocal(STORAGE_KEY_GUESTS);
+      if (localList.length >= MAX_GUESTS) {
+        alert(`Қонақтар саны ${MAX_GUESTS}-ге жетті!`);
+        return;
+      }
+      const sample = DEMO_SAMPLES[demoCursor % DEMO_SAMPLES.length];
+      demoCursor++;
+      const entry = {
+        id: `demo_${Date.now()}_${demoCursor}`,
+        firstName: sample.firstName,
+        lastName: sample.lastName,
+        proverb: sample.proverb,
+        time: Date.now()
+      };
+      localList.push(entry);
+      writeLocal(STORAGE_KEY_GUESTS, localList);
+      fetchAllData();
+    }
+
+    async function clearGuests() {
+      if (!confirm('Қонақтар тізімін және мақалдарды тазалау керек пе?')) return;
+      localStorage.removeItem(STORAGE_KEY_GUESTS);
+      localStorage.removeItem(STORAGE_KEY_CONNECTED);
+      if (channel) channel.postMessage({ type: 'clear' });
+
+      if (isFirebaseConfigured) {
+        try {
+          await Promise.all([
+            fetch(`${dbBaseUrl}/guests.json`, { method: 'DELETE' }),
+            fetch(`${dbBaseUrl}/connected.json`, { method: 'DELETE' })
+          ]);
+        } catch (err) {}
+      }
+
+      guestsCache = [];
+      connectedList = [];
+      lastConnectedCount = 0;
+      lastGuestsCount = 0;
+      currentLedIndex = 0;
+      document.getElementById('connectedCount').textContent = `0 / ${MAX_GUESTS}`;
+      renderLiveStrip(0);
+      renderGuests();
+      renderProverbs(false);
+      renderLedScreen();
+    }
+
+    function renderLiveStrip(totalConnected) {
+      const cardsEl = document.getElementById('liveCards');
+      const summaryEl = document.getElementById('liveSummary');
+      const withText = getGuestProverbs();
+      if (summaryEl) summaryEl.textContent = `${totalConnected} / ${MAX_GUESTS} қонақ • ${withText.length} мақал`;
+      if (!cardsEl) return;
+
+      if (guestsCache.length === 0) {
+        cardsEl.innerHTML = `
+          <div class="live-card">
+            <div class="live-card-top"><span>Күту режимі</span><span class="live-badge">QR</span></div>
+            <div class="live-card-text">Әзірге тіркелген қонақ жоқ. QR-кодты сканерлеңіз немесе «Тест-қонақ» басыңыз.</div>
+          </div>`;
+        return;
+      }
+
+      const ordered = [...guestsCache].reverse();
+      cardsEl.innerHTML = ordered.map((g, idx) => {
+        const number = guestsCache.length - idx;
+        return `
+          <div class="live-card">
+            <div class="live-card-top">
+              <span>#${number} ${escapeHtml(g.firstName || 'Қонақ')} ${escapeHtml(g.lastName || '')}</span>
+              <span class="live-badge">Тіркелді</span>
+            </div>
+            <div class="live-card-text">${escapeHtml(g.proverb || 'Мәтін әлі жазылмады')}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('timerDisplay');
+      el.textContent = `${m}:${s}`;
+      el.classList.toggle('warning', timerSeconds <= 10 && timerSeconds > 0);
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = '▶ Старт';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 60;
+        timerRunning = true;
+        btn.textContent = '⏸ Пауза';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            btn.textContent = '▶ Старт';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(sec) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = sec;
+      document.getElementById('timerStartBtn').textContent = '▶ Старт';
+      updateTimerDisplay();
+    }
+
+    function getGuestProverbs() {
+      return guestsCache.filter(g => g && typeof g.proverb === 'string' && g.proverb.trim().length > 0);
+    }
+
+    function renderGuests() {
+      const leftList = document.getElementById('leftPageList');
+      const rightList = document.getElementById('rightPageList');
+      const emptyMsg = document.getElementById('emptyBookMsg');
+
+      document.getElementById('guestCount').textContent = `${guestsCache.length} / ${MAX_GUESTS}`;
+      document.getElementById('proverbCount').textContent = getGuestProverbs().length;
+
+      leftList.innerHTML = '';
+      rightList.innerHTML = '';
+
+      if (guestsCache.length === 0) {
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+      emptyMsg.classList.add('hidden');
+
+      const mid = Math.ceil(guestsCache.length / 2);
+      guestsCache.forEach((guest, index) => {
+        const li = document.createElement('li');
+        li.className = 'guest-item';
+        const quoteLine = guest.proverb && String(guest.proverb).trim()
+          ? `<div class="guest-item-quote">«${escapeHtml(guest.proverb.trim())}»</div>`
+          : '';
+        li.innerHTML = `
+          <div class="guest-item-row">
+            <span class="guest-num">${index + 1}</span>
+            <span>${escapeHtml(guest.firstName)} ${escapeHtml(guest.lastName || '')}</span>
+          </div>
+          ${quoteLine}`;
+        if (index < mid) leftList.appendChild(li);
+        else rightList.appendChild(li);
+      });
+    }
+
+    function renderLedScreen() {
+      const list = getGuestProverbs();
+      const quoteEl = document.getElementById('ledQuoteText');
+      const authorEl = document.getElementById('ledAuthorText');
+
+      if (list.length === 0) {
+        quoteEl.innerHTML = 'Әзірге ешкім мақал жібермеді.<br>QR-код арқылы өзіңіздің мақалыңызды жазыңыз!';
+        authorEl.classList.add('hidden');
+        return;
+      }
+
+      if (currentLedIndex >= list.length) currentLedIndex = list.length - 1;
+      if (currentLedIndex < 0) currentLedIndex = 0;
+
+      const item = list[currentLedIndex];
+      quoteEl.textContent = `«${String(item.proverb).trim()}»`;
+      authorEl.textContent = `— ${item.firstName || 'Қонақ'} ${item.lastName || ''} (${currentLedIndex + 1}/${list.length})`;
+      authorEl.classList.remove('hidden');
+    }
+
+    function nextLedProverb() {
+      const list = getGuestProverbs();
+      if (!list.length) return;
+      currentLedIndex = (currentLedIndex + 1) % list.length;
+      renderLedScreen();
+    }
+
+    function prevLedProverb() {
+      const list = getGuestProverbs();
+      if (!list.length) return;
+      currentLedIndex = (currentLedIndex - 1 + list.length) % list.length;
+      renderLedScreen();
+    }
+
+    function toggleAutoPlay() {
+      const btn = document.getElementById('autoPlayBtn');
+      if (autoPlayInterval) {
+        clearInterval(autoPlayInterval);
+        autoPlayInterval = null;
+        btn.textContent = '▶ Автокөрсету';
+      } else {
+        autoPlayInterval = setInterval(nextLedProverb, 4500);
+        btn.textContent = '⏸ Тоқтату';
+      }
+    }
+
+    function renderProverbs(useNames) {
+      const container = document.getElementById('proverbList');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const validGuests = guestsCache.filter(g => g && g.firstName);
+      const shuffled = [...validGuests].sort(() => Math.random() - 0.5);
+      let nameIdx = 0;
+
+      PROVERBS.forEach((text) => {
+        const div = document.createElement('div');
+        div.className = 'proverb-item';
+        div.innerHTML = text.replace(/\[NAME\]/g, () => {
+          if (!useNames || shuffled.length === 0) return `<span class="name-slot">.............</span>`;
+          const g = shuffled[nameIdx % shuffled.length];
+          nameIdx++;
+          return `<span class="name-slot filled">${escapeHtml(g.firstName)} ${escapeHtml(g.lastName || '')}</span>`;
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function fillProverbs() {
+      if (!guestsCache.filter(g => g && g.firstName).length) {
+        alert('Әзірге тіркелген қонақ жоқ.');
+        return;
+      }
+      renderProverbs(true);
+    }
+
+    function showTab(tab) {
+      document.getElementById('tabBook').classList.toggle('hidden', tab !== 'book');
+      document.getElementById('tabGame').classList.toggle('hidden', tab !== 'game');
+      document.getElementById('tabLed').classList.toggle('hidden', tab !== 'led');
+
+      document.getElementById('btnShowBook').classList.toggle('btn-secondary', tab !== 'book');
+      document.getElementById('btnShowGame').classList.toggle('btn-secondary', tab !== 'game');
+      document.getElementById('btnShowLed').classList.toggle('btn-secondary', tab !== 'led');
+
+      if (tab === 'led') renderLedScreen();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
+
+const FIREBASE_DB_URL = 'https://<жоба-аты>-default-rtdb.firebaseio.com';
